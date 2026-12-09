@@ -29,7 +29,7 @@ class NoticesScreen extends ConsumerWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: RefreshIndicator(
+        child: RefreshIndicator.adaptive(
           color: context.colors.primary,
           backgroundColor: context.colors.surface,
           onRefresh: () => notices.isLoading && data == null
