@@ -104,48 +104,52 @@ class _CardHeader extends StatelessWidget {
       label: '${a11yKey.tr(args: [title])}, $meta',
       onTap: onTap,
       excludeSemantics: true,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _CategoryTile(letter: category.characters.first, filled: unread),
-          SizedBox(width: spacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: text.titleMedium?.copyWith(
-                          fontWeight: unread ? FontWeight.w700 : null,
-                        ),
-                      ),
-                    ),
-                    if (unread) ...[
-                      SizedBox(width: spacing.sm),
-                      Pill(
-                        background: colors.danger,
+      // At least 48dp tall, so the screen-reader tap target is big enough.
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: spacing.minTapTarget),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _CategoryTile(letter: category.characters.first, filled: unread),
+            SizedBox(width: spacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
                         child: Text(
-                          'card.new'.tr(),
-                          style: text.labelSmall?.copyWith(
-                            color: colors.onPrimary,
+                          title,
+                          style: text.titleMedium?.copyWith(
+                            fontWeight: unread ? FontWeight.w700 : null,
                           ),
                         ),
                       ),
-                    ] else if (expanded) ...[
-                      SizedBox(width: spacing.sm),
-                      const _ReadMark(),
+                      if (unread) ...[
+                        SizedBox(width: spacing.sm),
+                        Pill(
+                          background: colors.danger,
+                          child: Text(
+                            'card.new'.tr(),
+                            style: text.labelSmall?.copyWith(
+                              color: colors.onPrimary,
+                            ),
+                          ),
+                        ),
+                      ] else if (expanded) ...[
+                        SizedBox(width: spacing.sm),
+                        const _ReadMark(),
+                      ],
                     ],
-                  ],
-                ),
-                SizedBox(height: spacing.xs),
-                Text(meta, style: text.bodySmall),
-              ],
+                  ),
+                  SizedBox(height: spacing.xs),
+                  Text(meta, style: text.bodySmall),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

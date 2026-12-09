@@ -50,6 +50,8 @@ class NoticesHeader extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     GestureDetector(
+                      // Developer-only gesture: not announced to screen readers.
+                      excludeFromSemantics: true,
                       onLongPress: kDebugMode
                           ? () => showDebugMenu(context)
                           : null,

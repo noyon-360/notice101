@@ -12,8 +12,8 @@ import 'package:notice101/features/notices/presentation/notice_card.dart';
 import 'package:notice101/features/notices/presentation/notice_time.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'helpers/fake_notice_repository.dart';
-import 'helpers/test_app.dart';
+import '../../../helpers/fake_notice_repository.dart';
+import '../../../helpers/test_app.dart';
 
 void main() {
   setUpAll(initTestLocalization);
