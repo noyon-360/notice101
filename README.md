@@ -199,9 +199,19 @@ lib/
 - A per-request latency setting (short for saves, long for loads).
 - Analytics on which notices are opened, to show schools what students actually read.
 
-## AI usage
+## Built with Claude
 
-I built this with Claude Code as a pair programmer. The workflow was one
-phase per prompt, with analyze, format, tests and a commit after each phase.
-I reviewed and can explain every file. The design came from the Figma file via
-the Figma MCP tools.
+This application was completed with **Claude Code** (Anthropic) as a pair
+programmer.
+
+- **Template file:** the project started from a written template,
+  [.claude/CLAUDE.md](.claude/CLAUDE.md). It holds the goal, the hard rules
+  from the brief, the folder layout, the state model and the phase-by-phase
+  delivery plan. Claude followed it for every step.
+- **Template folders:** the code uses the standard feature-first layout from
+  that file: `lib/app`, `lib/core` and `lib/features/notices/{data,domain,presentation}`.
+- **Workflow:** one phase per prompt, then `flutter analyze`, `dart format`,
+  tests and a commit after each phase.
+- **Design:** taken from the Figma file through the Figma MCP tools.
+
+I reviewed every file and can explain each design choice.
