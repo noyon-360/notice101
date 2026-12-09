@@ -8,6 +8,24 @@ Students see their school's notices. Unread notices stand out, and tapping one
 notice **goes back to unread** and a snackbar offers **Retry**, without showing
 a raw error. The app works in **English and বাংলা**, in **light and dark** mode.
 
+## Demo
+
+<img src="docs/demo.gif" width="300" alt="Notice 101 demo: loading skeleton, opening a notice, filters, a failed save rolling back with Retry, mark all read, dark mode and Bangla">
+
+[Watch the full-quality video (docs/demo.mp4)](docs/demo.mp4)
+
+Shown in order: loading skeleton (5 s mock latency) → open a notice in place
+(badge counts down) → Unread / All filters → debug menu "Fail next save" →
+the notice rolls back to unread with a **RETRY** snackbar → Retry succeeds →
+Mark all read → "You're all caught up" → dark mode → বাংলা → back.
+
+It was recorded on an iPhone 18 Pro simulator by a scripted walkthrough
+([integration_test/demo_test.dart](integration_test/demo_test.dart)), so anyone can replay it:
+
+```bash
+flutter test integration_test/demo_test.dart -d <simulator-id>
+```
+
 | List | Opened | Save failed | Loading | Empty | Error | Dark |
 |---|---|---|---|---|---|---|
 | ![](docs/screenshots/1-list.png) | ![](docs/screenshots/2-opened.png) | ![](docs/screenshots/3-save-failed.png) | ![](docs/screenshots/4-loading.png) | ![](docs/screenshots/5-empty.png) | ![](docs/screenshots/6-error.png) | ![](docs/screenshots/7-dark.png) |
