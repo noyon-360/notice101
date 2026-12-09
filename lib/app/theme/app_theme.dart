@@ -27,6 +27,7 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
+      textTheme: _textTheme(c),
       scaffoldBackgroundColor: c.bg,
       appBarTheme: AppBarTheme(
         backgroundColor: c.bg,
@@ -45,6 +46,25 @@ abstract final class AppTheme {
         ),
       ),
       extensions: [c, const AppSpacing(), radii],
+    );
+  }
+
+  /// Type scale from the Figma frames. Each style says where it is used.
+  static TextTheme _textTheme(AppColors c) {
+    TextStyle style(double size, FontWeight weight, Color color) =>
+        TextStyle(fontSize: size, fontWeight: weight, color: color);
+
+    return TextTheme(
+      headlineLarge: style(30, FontWeight.w700, c.text), // screen title
+      headlineSmall: style(22, FontWeight.w700, c.text), // empty/error title
+      titleMedium: style(16, FontWeight.w400, c.text), // card title
+      titleSmall: style(12, FontWeight.w600, c.text), // badge, EN | BN pill
+      bodyLarge: style(15, FontWeight.w400, c.text), // notice body, state text
+      bodyMedium: style(14, FontWeight.w400, c.text), // subtitle, actions
+      bodySmall: style(13, FontWeight.w400, c.muted), // card meta line
+      labelLarge: style(15, FontWeight.w600, c.text), // pill buttons
+      labelMedium: style(13, FontWeight.w500, c.text), // filter chips
+      labelSmall: style(11, FontWeight.w700, c.text), // NEW label
     );
   }
 }

@@ -22,6 +22,9 @@ Future<void> main() async {
       path: 'assets/translations',
       fallbackLocale: supportedLocales.first,
       child: ProviderScope(
+        // No automatic retries: a failed load shows the error view and the
+        // user decides when to retry.
+        retry: (_, _) => null,
         // The only place that knows about the data layer: plug the real
         // repository into the provider that presentation depends on.
         overrides: [
@@ -47,7 +50,13 @@ class Notice101App extends StatelessWidget {
     return MaterialApp.router(
       onGenerateTitle: (_) => 'app.name'.tr(),
       debugShowCheckedModeBanner: false,
-      localizationsDelegates: context.localizationDelegates,
+      // easy_localization's delegates (our JSON strings) + material_ui's own
+      // Material/Cupertino strings: without the second list, Material widgets
+      // such as RefreshIndicator crash in Bangla.
+      localizationsDelegates: [
+        ...context.localizationDelegates,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       theme: AppTheme.light,

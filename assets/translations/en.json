@@ -3,11 +3,62 @@
     "name": "Notice 101"
   },
   "notices": {
-    "title": "Notices"
+    "title": "Notices",
+    "subtitle": "Fresh from your school",
+    "unreadBadge": "{} unread"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread"
+  },
+  "card": {
+    "new": "NEW"
+  },
+  "categories": {
+    "classes": "Classes",
+    "exams": "Exams",
+    "general": "General"
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{} min ago",
+    "hoursAgo": "{} h ago",
+    "yesterday": "Yesterday",
+    "weekdays": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
+    "months": "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec",
+    "date": "{month} {day}"
+  },
+  "empty": {
+    "allTitle": "No notices yet",
+    "allBody": "New notices from your school will show up here.",
+    "unreadTitle": "You're all caught up",
+    "unreadBody": "No unread notices. New notices from your school will show up here."
+  },
+  "error": {
+    "loadTitle": "Couldn't load notices"
   },
   "errors": {
-    "network": "You're offline. Check your internet connection and try again.",
+    "network": "Check your connection and try again.",
     "server": "Something went wrong on our side. Please try again.",
     "unknown": "Something unexpected happened. Please try again."
+  },
+  "actions": {
+    "retry": "Retry"
+  },
+  "a11y": {
+    "unreadNotice": "Unread notice: {}",
+    "readNotice": "Notice: {}",
+    "loading": "Loading notices",
+    "switchLanguage": "Switch language. Current: English"
+  },
+  "debug": {
+    "title": "Debug menu",
+    "failNextLoad": "Fail next load",
+    "failNextSave": "Fail next save",
+    "hint": "Each switch fails one request, then turns off."
+  },
+  "language": {
+    "en": "EN",
+    "bn": "BN"
   }
 }

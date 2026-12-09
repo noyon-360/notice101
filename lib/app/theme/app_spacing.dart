@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Spacing and size tokens. Widgets read them with `context.spacing`
-/// so no layout number is hard-coded inside a widget.
+/// Spacing and size tokens (values from the Figma frames). Widgets read them
+/// with `context.spacing` so no layout number is hard-coded inside a widget.
 @immutable
 class AppSpacing extends ThemeExtension<AppSpacing> {
   const AppSpacing({
@@ -12,7 +12,20 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     this.xl = 24,
     this.screen = 20,
     this.listGap = 12,
+    this.cardPadding = 14,
+    this.pillPaddingH = 10,
+    this.pillPaddingV = 5,
+    this.buttonPaddingH = 28,
+    this.buttonPaddingV = 12,
     this.iconTile = 40,
+    this.stateIcon = 96,
+    this.stateTextWidth = 280,
+    this.skeletonLineLong = 200,
+    this.skeletonLineShort = 120,
+    this.skeletonLineHeight = 14,
+    this.skeletonLineHeightSmall = 12,
+    this.borderThin = 1,
+    this.borderThick = 2,
     this.minTapTarget = 48,
   });
 
@@ -22,14 +35,41 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   final double lg;
   final double xl;
 
-  /// Horizontal padding of the screen (Figma: 20).
+  /// Horizontal padding of the screen.
   final double screen;
 
-  /// Gap between notice cards (Figma: 12).
+  /// Gap between notice cards.
   final double listGap;
 
-  /// Size of the square category icon tile (Figma: 40×40).
+  /// Inner padding of a notice card.
+  final double cardPadding;
+
+  /// Padding inside chips, badges and the NEW label.
+  final double pillPaddingH;
+  final double pillPaddingV;
+
+  /// Padding inside the big pill button (Retry).
+  final double buttonPaddingH;
+  final double buttonPaddingV;
+
+  /// Square category tile on each card (40×40).
   final double iconTile;
+
+  /// Round illustration on the empty and error views (96×96).
+  final double stateIcon;
+
+  /// Max width of the text on the empty and error views.
+  final double stateTextWidth;
+
+  /// Skeleton bar sizes.
+  final double skeletonLineLong;
+  final double skeletonLineShort;
+  final double skeletonLineHeight;
+  final double skeletonLineHeightSmall;
+
+  /// Card borders: read cards use thin, unread cards use thick (accent).
+  final double borderThin;
+  final double borderThick;
 
   /// Smallest tappable size for accessibility (48dp).
   final double minTapTarget;
@@ -47,13 +87,13 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
 class AppRadii extends ThemeExtension<AppRadii> {
   const AppRadii({this.card = 16, this.tile = 12, this.pill = 100});
 
-  /// Notice cards, error and empty panels (Figma: 16).
+  /// Notice cards and skeleton cards.
   final double card;
 
-  /// Category icon tile (Figma: 12).
+  /// Category icon tile and snackbar.
   final double tile;
 
-  /// Chips, badges and pill buttons (Figma: 100).
+  /// Chips, badges and pill buttons.
   final double pill;
 
   @override

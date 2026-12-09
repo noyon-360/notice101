@@ -1,0 +1,37 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../domain/notice.dart';
+
+part 'notices_state.freezed.dart';
+
+/// Which notices the list shows.
+enum NoticeFilter { all, unread }
+
+/// Everything the notices screen needs to draw itself.
+@freezed
+abstract class NoticesState with _$NoticesState {
+  const NoticesState._();
+
+  const factory NoticesState({
+    /// Every loaded notice, newest first.
+    required List<Notice> all,
+    @Default(NoticeFilter.all) NoticeFilter filter,
+
+    /// Notices whose read-state save is still in flight (double-tap guard).
+    @Default(<String>{}) Set<String> pendingIds,
+
+    /// True while "Mark all read" is being saved.
+    @Default(false) bool markingAll,
+
+    /// The card that is open (expanded in place), if any.
+    String? expandedId,
+  }) = _NoticesState;
+
+  int get unreadCount => all.where((n) => !n.isRead).length;
+
+  /// The notices to draw for the current filter.
+  List<Notice> get visible => switch (filter) {
+    NoticeFilter.all => all,
+    NoticeFilter.unread => all.where((n) => !n.isRead).toList(),
+  };
+}

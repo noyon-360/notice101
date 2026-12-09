@@ -1,31 +1,100 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:notice101/app/theme/app_colors.dart';
 import 'package:notice101/app/theme/app_spacing.dart';
 import 'package:notice101/app/theme/app_theme.dart';
-import 'package:notice101/main.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:notice101/core/error/app_failure.dart';
+import 'package:notice101/core/l10n/localized_digits.dart';
+import 'package:notice101/core/widgets/skeleton.dart';
+import 'package:notice101/features/notices/presentation/notice_card.dart';
+import 'package:notice101/features/notices/presentation/notice_time.dart';
+
+import 'helpers/fake_notice_repository.dart';
+import 'helpers/test_app.dart';
 
 void main() {
-  setUpAll(() async {
-    SharedPreferences.setMockInitialValues({});
-    await EasyLocalization.ensureInitialized();
+  setUpAll(initTestLocalization);
+
+  late FakeNoticeRepository repo;
+
+  setUp(() {
+    repo = FakeNoticeRepository([
+      testNotice('a'),
+      testNotice('b', isRead: true, hoursAgo: 30),
+    ]);
   });
 
-  Widget app() => EasyLocalization(
-    supportedLocales: supportedLocales,
-    path: 'assets/translations',
-    fallbackLocale: supportedLocales.first,
-    child: const ProviderScope(child: Notice101App()),
-  );
-
-  testWidgets('shows the localized "Notices" title', (tester) async {
-    await tester.runAsync(() => tester.pumpWidget(app()));
-    await tester.pumpAndSettle();
+  testWidgets('shows the skeleton while loading, then the cards', (
+    tester,
+  ) async {
+    repo.fetchGate = Completer<void>();
+    await pumpNoticesApp(tester, repo);
 
     expect(find.text('Notices'), findsOneWidget);
+    expect(find.byType(SkeletonList), findsOneWidget);
+
+    repo.fetchGate!.complete();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SkeletonList), findsNothing);
+    expect(find.byType(NoticeCard), findsNWidgets(2));
+    expect(find.text('1 unread'), findsOneWidget);
+    expect(find.text('NEW'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^Unread notice: Title a')), findsOne);
+  });
+
+  testWidgets('Unread filter with nothing unread shows "all caught up"', (
+    tester,
+  ) async {
+    repo.notices = [testNotice('b', isRead: true)];
+    await pumpNoticesApp(tester, repo);
+
+    await tester.tap(find.textContaining('Unread'));
+    await tester.pumpAndSettle();
+
+    expect(find.text("You're all caught up"), findsOneWidget);
+  });
+
+  testWidgets('a failed load shows the error view and Retry works', (
+    tester,
+  ) async {
+    repo.failNextFetch = const NetworkFailure();
+    await pumpNoticesApp(tester, repo);
+
+    expect(find.text("Couldn't load notices"), findsOneWidget);
+    expect(find.text('Check your connection and try again.'), findsOneWidget);
+
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NoticeCard), findsNWidgets(2));
+  });
+
+  testWidgets('Bangla shows translated text and Bangla digits', (tester) async {
+    await pumpNoticesApp(tester, repo, locale: const Locale('bn'));
+
+    expect(find.text('নোটিশ'), findsOneWidget);
+    expect(find.text('১টি অপঠিত'), findsOneWidget);
+    expect(find.text('শিরোনাম a'), findsOneWidget);
+  });
+
+  testWidgets('time labels are short and friendly', (tester) async {
+    await pumpNoticesApp(tester, repo);
+    final now = DateTime(2026, 12, 9, 12);
+    String label(DateTime t) =>
+        noticeTimeLabel(t, now: now, languageCode: 'en');
+
+    expect(label(now.subtract(const Duration(hours: 2))), '2 h ago');
+    expect(label(DateTime(2026, 12, 8, 9)), 'Yesterday');
+    expect(label(DateTime(2026, 12, 7, 9)), 'Mon');
+    expect(label(DateTime(2026, 11, 20, 9)), 'Nov 20');
+  });
+
+  test('numbers use Bangla digits in Bangla', () {
+    expect(localizedNumber(12, 'bn'), '১২');
+    expect(localizedNumber(12, 'en'), '12');
   });
 
   test('light and dark themes carry the design tokens', () {

@@ -32,6 +32,9 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color snack;
   final Color onSnack;
 
+  /// Read cards fade back so unread ones stand out (Figma: 72% opacity).
+  static const readOpacity = 0.72;
+
   static const light = AppColors(
     bg: Color(0xFFF4FAFC),
     surface: Color(0xFFFFFFFF),
