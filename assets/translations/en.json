@@ -15,7 +15,8 @@
   "card": {
     "new": "NEW",
     "read": "Read",
-    "markUnread": "Mark unread"
+    "markUnread": "Mark unread",
+    "attachment": "Attachment"
   },
   "categories": {
     "classes": "Classes",
@@ -35,7 +36,9 @@
     "allTitle": "No notices yet",
     "allBody": "New notices from your school will show up here.",
     "unreadTitle": "You're all caught up",
-    "unreadBody": "No unread notices. New notices from your school will show up here."
+    "unreadBody": "No unread notices. New notices from your school will show up here.",
+    "categoryTitle": "Nothing here yet",
+    "categoryBody": "No {} notices right now."
   },
   "error": {
     "loadTitle": "Couldn't load notices"
@@ -54,7 +57,8 @@
     "loading": "Loading notices",
     "switchLanguage": "Switch language. Current: English",
     "lightMode": "Switch to light mode",
-    "darkMode": "Switch to dark mode"
+    "darkMode": "Switch to dark mode",
+    "attachment": "Attachment. Copy link"
   },
   "debug": {
     "title": "Debug menu",
@@ -70,6 +74,14 @@
     "retry": "RETRY",
     "markReadFailed": "Couldn't mark as read",
     "markUnreadFailed": "Couldn't mark as unread",
-    "markAllFailed": "Couldn't mark all as read"
+    "markAllFailed": "Couldn't mark all as read",
+    "undo": "UNDO",
+    "markedRead": "Marked as read",
+    "markedUnread": "Marked as unread",
+    "linkCopied": "Link copied"
+  },
+  "swipe": {
+    "markRead": "Mark read",
+    "markUnread": "Mark unread"
   }
 }

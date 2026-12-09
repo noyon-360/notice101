@@ -62,6 +62,7 @@ Notice testNotice(
   bool isRead = false,
   int hoursAgo = 2,
   NoticeCategory category = NoticeCategory.exams,
+  String? link,
 }) {
   return Notice(
     id: id,
@@ -72,5 +73,6 @@ Notice testNotice(
     bodyBn: 'বিবরণ $id',
     publishedAt: DateTime.now().subtract(Duration(hours: hoursAgo)),
     isRead: isRead,
+    link: link,
   );
 }

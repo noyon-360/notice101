@@ -20,6 +20,22 @@ void showRetrySnackBar(
     );
 }
 
+/// Snackbar confirming a change, with UNDO (used after a swipe).
+void showUndoSnackBar(
+  BuildContext context, {
+  required String message,
+  required VoidCallback onUndo,
+}) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        action: SnackBarAction(label: 'snack.undo'.tr(), onPressed: onUndo),
+      ),
+    );
+}
+
 /// Runs [action]. If it fails, shows a snackbar whose RETRY runs the same
 /// action again (and again, until it works or the user ignores it).
 ///

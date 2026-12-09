@@ -1,11 +1,23 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../domain/notice.dart';
+import '../domain/notice_category.dart';
 
 part 'notices_state.freezed.dart';
 
-/// Which notices the list shows.
-enum NoticeFilter { all, unread }
+/// Which notices the list shows: everything, only unread, or one category.
+enum NoticeFilter {
+  all,
+  unread,
+  exams(NoticeCategory.exams),
+  classes(NoticeCategory.classes),
+  general(NoticeCategory.general);
+
+  const NoticeFilter([this.category]);
+
+  /// Set for the category filters, null for All and Unread.
+  final NoticeCategory? category;
+}
 
 /// Everything the notices screen needs to draw itself.
 @freezed
@@ -36,5 +48,6 @@ abstract class NoticesState with _$NoticesState {
     NoticeFilter.all => all,
     NoticeFilter.unread =>
       all.where((n) => !n.isRead || n.id == expandedId).toList(),
+    _ => all.where((n) => n.category == filter.category).toList(),
   };
 }

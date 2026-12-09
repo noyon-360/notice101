@@ -7,11 +7,13 @@ import '../../../core/error/app_failure.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/state_views.dart';
 import 'filter_chips.dart';
+import 'notice_actions.dart';
 import 'notice_card.dart';
 import 'notices_controller.dart';
 import 'notices_header.dart';
 import 'notices_snackbars.dart';
 import 'notices_state.dart';
+import 'swipe_to_read.dart';
 
 /// The single screen of the app. Header, chips and content scroll together
 /// (so very large text never overflows), and pull-to-refresh works anywhere.
@@ -118,38 +120,23 @@ class _NoticeList extends ConsumerWidget {
         separatorBuilder: (_, _) => SizedBox(height: spacing.listGap),
         itemBuilder: (_, i) {
           final notice = visible[i];
-          return NoticeCard(
+          return SwipeToRead(
             key: ValueKey(notice.id),
-            notice: notice,
-            expanded: notice.id == state.expandedId,
-            onTap: () => _open(context, controller, notice.id),
-            onMarkUnread: () => runWithRetry(
-              context,
-              action: () => controller.markUnread(notice.id),
-              failedMessageKey: 'snack.markUnreadFailed',
+            id: notice.id,
+            isRead: notice.isRead,
+            onSwipe: () => swipeNotice(context, controller, notice),
+            child: NoticeCard(
+              notice: notice,
+              expanded: notice.id == state.expandedId,
+              onTap: () => openNotice(context, controller, notice.id),
+              onMarkUnread: () => runWithRetry(
+                context,
+                action: () => controller.markUnread(notice.id),
+                failedMessageKey: 'snack.markUnreadFailed',
+              ),
             ),
           );
         },
-      ),
-    );
-  }
-
-  /// Opens a card. If marking it read fails, the snackbar's Retry opens it
-  /// again and marks it read (not a toggle, so it never closes by mistake).
-  Future<void> _open(
-    BuildContext context,
-    NoticesController controller,
-    String id,
-  ) async {
-    final failure = await controller.open(id);
-    if (failure == null || !context.mounted) return;
-    showRetrySnackBar(
-      context,
-      message: 'snack.markReadFailed'.tr(),
-      onRetry: () => runWithRetry(
-        context,
-        action: () => controller.markRead(id),
-        failedMessageKey: 'snack.markReadFailed',
       ),
     );
   }
@@ -177,12 +164,25 @@ class _EmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final unread = filter == NoticeFilter.unread;
+    final category = filter.category;
+    final (title, message) = switch (filter) {
+      NoticeFilter.unread => (
+        'empty.unreadTitle'.tr(),
+        'empty.unreadBody'.tr(),
+      ),
+      _ when category != null => (
+        'empty.categoryTitle'.tr(),
+        'empty.categoryBody'.tr(args: ['categories.${category.name}'.tr()]),
+      ),
+      _ => ('empty.allTitle'.tr(), 'empty.allBody'.tr()),
+    };
     return StateView(
-      icon: unread ? Icons.check_rounded : Icons.inbox_outlined,
+      icon: filter == NoticeFilter.unread
+          ? Icons.check_rounded
+          : Icons.inbox_outlined,
       iconColor: context.colors.primary,
-      title: (unread ? 'empty.unreadTitle' : 'empty.allTitle').tr(),
-      message: (unread ? 'empty.unreadBody' : 'empty.allBody').tr(),
+      title: title,
+      message: message,
     );
   }
 }

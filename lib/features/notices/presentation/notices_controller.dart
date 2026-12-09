@@ -77,6 +77,18 @@ class NoticesController extends _$NoticesController {
   Future<AppFailure?> markUnread(String id) =>
       _saveReadState(id, isRead: false);
 
+  /// True while [id] (or "Mark all read") is saving: extra swipes are ignored.
+  bool isBusy(String id) {
+    final current = state.value;
+    return current == null ||
+        current.markingAll ||
+        current.pendingIds.contains(id);
+  }
+
+  /// Swipe, Undo and their Retry: set (never toggle) the read state.
+  Future<AppFailure?> setReadState(String id, {required bool isRead}) =>
+      _saveReadState(id, isRead: isRead);
+
   /// Marks every notice read at once; on failure restores the snapshot.
   /// A second tap while saving is ignored.
   Future<AppFailure?> markAllRead() async {

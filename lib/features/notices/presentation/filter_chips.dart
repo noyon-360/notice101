@@ -6,7 +6,8 @@ import '../../../core/l10n/localized_digits.dart';
 import '../../../core/widgets/pill.dart';
 import 'notices_state.dart';
 
-/// "All" / "Unread 2" chips under the header.
+/// "All" / "Unread 2" / category chips under the header (Figma: chips row).
+/// One row that scrolls sideways, so it never overflows, even with large text.
 class FilterChips extends StatelessWidget {
   const FilterChips({
     super.key,
@@ -23,22 +24,26 @@ class FilterChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final spacing = context.spacing;
     final count = localizedNumber(unreadCount, context.locale.languageCode);
-    return Padding(
+    String label(NoticeFilter filter) => switch (filter) {
+      NoticeFilter.all => 'filters.all'.tr(),
+      NoticeFilter.unread => '${'filters.unread'.tr()}  $count',
+      _ => 'categories.${filter.category!.name}'.tr(),
+    };
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
       padding: EdgeInsets.symmetric(horizontal: spacing.screen),
-      // Wrap: with large text, chips flow onto a second line.
-      child: Wrap(
-        spacing: spacing.sm,
+      child: Row(
         children: [
-          _FilterChip(
-            label: 'filters.all'.tr(),
-            selected: selected == NoticeFilter.all,
-            onTap: () => onSelected(NoticeFilter.all),
-          ),
-          _FilterChip(
-            label: '${'filters.unread'.tr()}  $count',
-            selected: selected == NoticeFilter.unread,
-            onTap: () => onSelected(NoticeFilter.unread),
-          ),
+          for (final filter in NoticeFilter.values) ...[
+            if (filter != NoticeFilter.values.first)
+              SizedBox(width: spacing.sm),
+            _FilterChip(
+              label: label(filter),
+              selected: selected == filter,
+              onTap: () => onSelected(filter),
+            ),
+          ],
         ],
       ),
     );
