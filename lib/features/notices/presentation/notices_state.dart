@@ -29,9 +29,12 @@ abstract class NoticesState with _$NoticesState {
 
   int get unreadCount => all.where((n) => !n.isRead).length;
 
-  /// The notices to draw for the current filter.
+  /// The notices to draw for the current filter. In "Unread", the open card
+  /// stays visible after it is marked read, so it does not vanish under
+  /// the user's finger.
   List<Notice> get visible => switch (filter) {
     NoticeFilter.all => all,
-    NoticeFilter.unread => all.where((n) => !n.isRead).toList(),
+    NoticeFilter.unread =>
+      all.where((n) => !n.isRead || n.id == expandedId).toList(),
   };
 }

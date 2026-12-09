@@ -12,7 +12,9 @@
     "unread": "Unread"
   },
   "card": {
-    "new": "NEW"
+    "new": "NEW",
+    "read": "Read",
+    "markUnread": "Mark unread"
   },
   "categories": {
     "classes": "Classes",

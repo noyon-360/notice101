@@ -45,6 +45,26 @@ void main() {
     expect(find.bySemanticsLabel(RegExp('^Unread notice: Title a')), findsOne);
   });
 
+  testWidgets('tapping a card opens it in place and marks it read', (
+    tester,
+  ) async {
+    await pumpNoticesApp(tester, repo);
+    expect(find.text('Body a'), findsNothing);
+
+    await tester.tap(find.text('Title a'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Body a'), findsOneWidget);
+    expect(find.text('Read'), findsOneWidget);
+    expect(find.text('Mark unread'), findsOneWidget);
+    expect(find.text('NEW'), findsNothing);
+    expect(find.text('1 unread'), findsNothing); // badge hidden at 0
+
+    await tester.tap(find.text('Mark unread'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 unread'), findsOneWidget);
+  });
+
   testWidgets('Unread filter with nothing unread shows "all caught up"', (
     tester,
   ) async {

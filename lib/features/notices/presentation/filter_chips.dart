@@ -63,37 +63,20 @@ class _FilterChip extends StatelessWidget {
       fontWeight: selected ? FontWeight.w600 : null,
     );
 
-    return Semantics(
-      button: true,
+    return PillButton(
+      onTap: onTap,
       selected: selected,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(context.radii.pill),
-        // The pill is small; the invisible area around it makes it 48dp tall.
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: context.spacing.minTapTarget),
-          child: Center(
-            widthFactor: 1,
-            child: Pill(
-              background: selected ? colors.primary : colors.surface,
-              borderColor: selected ? null : colors.border,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (selected) ...[
-                    Icon(
-                      Icons.check,
-                      size: style?.fontSize,
-                      color: style?.color,
-                    ),
-                    SizedBox(width: context.spacing.xs),
-                  ],
-                  Text(label, style: style),
-                ],
-              ),
-            ),
-          ),
-        ),
+      background: selected ? colors.primary : colors.surface,
+      borderColor: selected ? null : colors.border,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (selected) ...[
+            Icon(Icons.check, size: style?.fontSize, color: style?.color),
+            SizedBox(width: context.spacing.xs),
+          ],
+          Text(label, style: style),
+        ],
       ),
     );
   }

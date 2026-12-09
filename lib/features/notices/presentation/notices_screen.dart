@@ -84,6 +84,7 @@ class _NoticeList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final spacing = context.spacing;
     final visible = state.visible;
+    final controller = ref.read(noticesControllerProvider.notifier);
 
     return RefreshIndicator(
       color: context.colors.primary,
@@ -102,10 +103,27 @@ class _NoticeList extends ConsumerWidget {
               ),
               itemCount: visible.length,
               separatorBuilder: (_, _) => SizedBox(height: spacing.listGap),
-              itemBuilder: (_, i) =>
-                  NoticeCard(key: ValueKey(visible[i].id), notice: visible[i]),
+              itemBuilder: (_, i) {
+                final notice = visible[i];
+                return NoticeCard(
+                  key: ValueKey(notice.id),
+                  notice: notice,
+                  expanded: notice.id == state.expandedId,
+                  onTap: () => _run(context, controller.open(notice.id)),
+                  onMarkUnread: () =>
+                      _run(context, controller.markUnread(notice.id)),
+                );
+              },
             ),
     );
+  }
+
+  /// Waits for an action and shows a snackbar if its save failed.
+  Future<void> _run(BuildContext context, Future<AppFailure?> action) async {
+    final failure = await action;
+    if (failure != null && context.mounted) {
+      showFailureSnackBar(context, failure);
+    }
   }
 }
 

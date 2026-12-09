@@ -13,6 +13,8 @@ part of 'notices_controller.dart';
 ///
 /// While loading the first time the value is `AsyncLoading` (skeleton);
 /// if that fails it is `AsyncError` (error view with Retry).
+/// Actions that can fail return the [AppFailure] (or null on success) so the
+/// screen can show a snackbar.
 
 @ProviderFor(NoticesController)
 final noticesControllerProvider = NoticesControllerProvider._();
@@ -22,6 +24,8 @@ final noticesControllerProvider = NoticesControllerProvider._();
 ///
 /// While loading the first time the value is `AsyncLoading` (skeleton);
 /// if that fails it is `AsyncError` (error view with Retry).
+/// Actions that can fail return the [AppFailure] (or null on success) so the
+/// screen can show a snackbar.
 final class NoticesControllerProvider
     extends $AsyncNotifierProvider<NoticesController, NoticesState> {
   /// Holds the notices screen state and every action the user can take.
@@ -29,6 +33,8 @@ final class NoticesControllerProvider
   ///
   /// While loading the first time the value is `AsyncLoading` (skeleton);
   /// if that fails it is `AsyncError` (error view with Retry).
+  /// Actions that can fail return the [AppFailure] (or null on success) so the
+  /// screen can show a snackbar.
   NoticesControllerProvider._()
     : super(
         from: null,
@@ -48,13 +54,15 @@ final class NoticesControllerProvider
   NoticesController create() => NoticesController();
 }
 
-String _$noticesControllerHash() => r'a3fcec80d536e6248e04ea0d5cf431cc6317d76c';
+String _$noticesControllerHash() => r'1bb4389d7a0bab5554e406e79db3d116b5c1a272';
 
 /// Holds the notices screen state and every action the user can take.
 /// Depends only on the abstract [NoticeRepository] from domain.
 ///
 /// While loading the first time the value is `AsyncLoading` (skeleton);
 /// if that fails it is `AsyncError` (error view with Retry).
+/// Actions that can fail return the [AppFailure] (or null on success) so the
+/// screen can show a snackbar.
 
 abstract class _$NoticesController extends $AsyncNotifier<NoticesState> {
   FutureOr<NoticesState> build();

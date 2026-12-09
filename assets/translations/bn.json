@@ -12,7 +12,9 @@
     "unread": "অপঠিত"
   },
   "card": {
-    "new": "নতুন"
+    "new": "নতুন",
+    "read": "পঠিত",
+    "markUnread": "অপঠিত করো"
   },
   "categories": {
     "classes": "ক্লাস",

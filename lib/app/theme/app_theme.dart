@@ -69,6 +69,12 @@ abstract final class AppTheme {
   }
 }
 
+/// Animation timings, kept short so the UI feels instant.
+abstract final class AppDurations {
+  /// Card expanding / collapsing in place.
+  static const expand = Duration(milliseconds: 200);
+}
+
 /// Short access to the tokens inside widgets: `context.colors.primary`.
 extension ThemeTokens on BuildContext {
   AppColors get colors => Theme.of(this).extension<AppColors>()!;

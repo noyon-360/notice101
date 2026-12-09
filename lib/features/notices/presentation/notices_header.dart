@@ -70,31 +70,18 @@ class _LanguageToggle extends StatelessWidget {
       fontWeight: active ? FontWeight.w700 : FontWeight.w500,
     );
 
-    return Semantics(
-      button: true,
-      label: 'a11y.switchLanguage'.tr(),
-      excludeSemantics: true,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(context.radii.pill),
-        onTap: () => context.setLocale(Locale(isBangla ? 'en' : 'bn')),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: context.spacing.minTapTarget),
-          child: Center(
-            widthFactor: 1,
-            child: Pill(
-              background: colors.surface,
-              borderColor: colors.border,
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(text: 'language.en'.tr(), style: style(!isBangla)),
-                    TextSpan(text: ' | ', style: style(false)),
-                    TextSpan(text: 'language.bn'.tr(), style: style(isBangla)),
-                  ],
-                ),
-              ),
-            ),
-          ),
+    return PillButton(
+      semanticsLabel: 'a11y.switchLanguage'.tr(),
+      onTap: () => context.setLocale(Locale(isBangla ? 'en' : 'bn')),
+      background: colors.surface,
+      borderColor: colors.border,
+      child: Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(text: 'language.en'.tr(), style: style(!isBangla)),
+            TextSpan(text: ' | ', style: style(false)),
+            TextSpan(text: 'language.bn'.tr(), style: style(isBangla)),
+          ],
         ),
       ),
     );
