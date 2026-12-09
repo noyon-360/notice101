@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/app_theme.dart';
+import '../../../app/theme/theme_mode_controller.dart';
 import '../../../core/widgets/pill.dart';
 import 'debug_menu.dart';
 import 'unread_badge.dart';
@@ -39,32 +41,54 @@ class NoticesHeader extends StatelessWidget {
         children: [
           Row(
             children: [
-              GestureDetector(
-                onLongPress: kDebugMode ? () => showDebugMenu(context) : null,
-                child: Semantics(
-                  header: true,
-                  child: Text('notices.title'.tr(), style: text.headlineLarge),
+              // Wrap: with very large text the badge moves under the title
+              // instead of overflowing.
+              Expanded(
+                child: Wrap(
+                  spacing: spacing.md,
+                  runSpacing: spacing.xs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    GestureDetector(
+                      onLongPress: kDebugMode
+                          ? () => showDebugMenu(context)
+                          : null,
+                      child: Semantics(
+                        header: true,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            'notices.title'.tr(),
+                            style: text.headlineLarge,
+                          ),
+                        ),
+                      ),
+                    ),
+                    UnreadBadge(count: unreadCount ?? 0),
+                  ],
                 ),
               ),
-              SizedBox(width: spacing.md),
-              UnreadBadge(count: unreadCount ?? 0),
-              const Spacer(),
+              const _ThemeToggle(),
+              SizedBox(width: spacing.xs),
               const _LanguageToggle(),
             ],
           ),
           // Fixed 48dp height so the layout does not jump when the
-          // "Mark all read" button appears or hides.
+          // "Mark all read" button appears or hides. Wrap: with large text
+          // the button moves under the subtitle instead of overflowing.
           ConstrainedBox(
-            constraints: BoxConstraints(minHeight: spacing.minTapTarget),
-            child: Row(
+            constraints: BoxConstraints(
+              minHeight: spacing.minTapTarget,
+              // Full width, so spaceBetween pushes the button to the right.
+              minWidth: double.infinity,
+            ),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Expanded(
-                  child: Text(
-                    'notices.subtitle'.tr(),
-                    style: text.bodyMedium?.copyWith(
-                      color: context.colors.muted,
-                    ),
-                  ),
+                Text(
+                  'notices.subtitle'.tr(),
+                  style: text.bodyMedium?.copyWith(color: context.colors.muted),
                 ),
                 if (onMarkAllRead != null)
                   TextButton(
@@ -115,6 +139,32 @@ class _LanguageToggle extends StatelessWidget {
             TextSpan(text: 'language.bn'.tr(), style: style(isBangla)),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Sun / moon pill: switches between light and dark and remembers it.
+class _ThemeToggle extends ConsumerWidget {
+  const _ThemeToggle();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = context.colors;
+    final brightness = Theme.of(context).brightness;
+    final isDark = brightness == Brightness.dark;
+    final size = Theme.of(context).textTheme.titleSmall?.fontSize;
+
+    return PillButton(
+      semanticsLabel: (isDark ? 'a11y.lightMode' : 'a11y.darkMode').tr(),
+      onTap: () =>
+          ref.read(themeModeControllerProvider.notifier).toggle(brightness),
+      background: colors.surface,
+      borderColor: colors.border,
+      child: Icon(
+        isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+        size: size,
+        color: colors.muted,
       ),
     );
   }

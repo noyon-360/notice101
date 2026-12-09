@@ -15,17 +15,21 @@ class SkeletonList extends StatelessWidget {
     return Semantics(
       label: 'a11y.loading'.tr(),
       child: ExcludeSemantics(
-        child: ListView.separated(
-          physics: const NeverScrollableScrollPhysics(),
+        child: Padding(
           padding: EdgeInsets.fromLTRB(
             spacing.screen,
             spacing.xs,
             spacing.screen,
             spacing.screen,
           ),
-          itemCount: count,
-          separatorBuilder: (_, _) => SizedBox(height: spacing.listGap),
-          itemBuilder: (_, _) => const _SkeletonCard(),
+          child: Column(
+            children: [
+              for (var i = 0; i < count; i++) ...[
+                if (i > 0) SizedBox(height: spacing.listGap),
+                const _SkeletonCard(),
+              ],
+            ],
+          ),
         ),
       ),
     );

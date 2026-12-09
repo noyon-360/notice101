@@ -25,14 +25,15 @@ class FilterChips extends StatelessWidget {
     final count = localizedNumber(unreadCount, context.locale.languageCode);
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: spacing.screen),
-      child: Row(
+      // Wrap: with large text, chips flow onto a second line.
+      child: Wrap(
+        spacing: spacing.sm,
         children: [
           _FilterChip(
             label: 'filters.all'.tr(),
             selected: selected == NoticeFilter.all,
             onTap: () => onSelected(NoticeFilter.all),
           ),
-          SizedBox(width: spacing.sm),
           _FilterChip(
             label: '${'filters.unread'.tr()}  $count',
             selected: selected == NoticeFilter.unread,

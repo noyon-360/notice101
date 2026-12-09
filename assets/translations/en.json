@@ -52,7 +52,9 @@
     "unreadNotice": "Unread notice: {}",
     "readNotice": "Notice: {}",
     "loading": "Loading notices",
-    "switchLanguage": "Switch language. Current: English"
+    "switchLanguage": "Switch language. Current: English",
+    "lightMode": "Switch to light mode",
+    "darkMode": "Switch to dark mode"
   },
   "debug": {
     "title": "Debug menu",

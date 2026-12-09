@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:notice101/core/storage/preferences_provider.dart';
 import 'package:notice101/features/notices/domain/notice_repository.dart';
 import 'package:notice101/features/notices/domain/notices_providers.dart';
 import 'package:notice101/main.dart';
@@ -14,12 +15,22 @@ Future<void> initTestLocalization() async {
   await EasyLocalization.ensureInitialized();
 }
 
-/// Pumps the real app with [repository] instead of the mock API.
+/// Pumps the real app with [repository] instead of the mock API,
+/// on a 390×844 phone (the Figma frame size).
 Future<void> pumpNoticesApp(
   WidgetTester tester,
   NoticeRepository repository, {
   Locale locale = const Locale('en'),
+  double textScale = 1,
 }) async {
+  tester.view
+    ..physicalSize = const Size(390, 844)
+    ..devicePixelRatio = 1;
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(tester.view.reset);
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+  final prefs = (await tester.runAsync(SharedPreferences.getInstance))!;
   await tester.runAsync(
     () => tester.pumpWidget(
       EasyLocalization(
@@ -30,7 +41,10 @@ Future<void> pumpNoticesApp(
         saveLocale: false,
         child: ProviderScope(
           retry: (_, _) => null,
-          overrides: [noticeRepositoryProvider.overrideWithValue(repository)],
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            noticeRepositoryProvider.overrideWithValue(repository),
+          ],
           child: const Notice101App(),
         ),
       ),

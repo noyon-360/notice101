@@ -5,7 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/router.dart';
 import 'app/theme/app_theme.dart';
+import 'app/theme/theme_mode_controller.dart';
 import 'core/network/debug_flags.dart';
+import 'core/storage/preferences_provider.dart';
 import 'features/notices/data/notices_data_providers.dart';
 import 'features/notices/domain/notices_providers.dart';
 
@@ -28,9 +30,10 @@ Future<void> main() async {
         // The only place that knows about the data layer: plug the real
         // repository into the provider that presentation depends on.
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
           noticeRepositoryProvider.overrideWith(
             (ref) => createNoticeRepository(
-              prefs: prefs,
+              prefs: ref.watch(sharedPreferencesProvider),
               flags: ref.watch(debugFlagsProvider),
             ),
           ),
@@ -42,11 +45,11 @@ Future<void> main() async {
 }
 
 /// Root widget: wires localization, light/dark theme and the router.
-class Notice101App extends StatelessWidget {
+class Notice101App extends ConsumerWidget {
   const Notice101App({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       onGenerateTitle: (_) => 'app.name'.tr(),
       debugShowCheckedModeBanner: false,
@@ -61,7 +64,7 @@ class Notice101App extends StatelessWidget {
       locale: context.locale,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: ref.watch(themeModeControllerProvider),
       routerConfig: appRouter,
     );
   }

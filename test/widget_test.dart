@@ -10,6 +10,7 @@ import 'package:notice101/core/l10n/localized_digits.dart';
 import 'package:notice101/core/widgets/skeleton.dart';
 import 'package:notice101/features/notices/presentation/notice_card.dart';
 import 'package:notice101/features/notices/presentation/notice_time.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/fake_notice_repository.dart';
 import 'helpers/test_app.dart';
@@ -147,6 +148,34 @@ void main() {
     expect(label(DateTime(2026, 12, 8, 9)), 'Yesterday');
     expect(label(DateTime(2026, 12, 7, 9)), 'Mon');
     expect(label(DateTime(2026, 11, 20, 9)), 'Nov 20');
+  });
+
+  for (final locale in const [Locale('en'), Locale('bn')]) {
+    testWidgets('2x text fits on a phone (${locale.languageCode})', (
+      tester,
+    ) async {
+      await pumpNoticesApp(tester, repo, locale: locale, textScale: 2);
+      await tester.tap(find.byType(NoticeCard).first);
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull); // no overflow errors
+    });
+  }
+
+  testWidgets('the sun/moon button switches theme and remembers it', (
+    tester,
+  ) async {
+    await pumpNoticesApp(tester, repo); // tests start in light mode
+    Brightness brightness() =>
+        Theme.of(tester.element(find.byType(NoticeCard).first)).brightness;
+    expect(brightness(), Brightness.light);
+
+    await tester.tap(find.bySemanticsLabel('Switch to dark mode'));
+    await tester.pumpAndSettle();
+
+    expect(brightness(), Brightness.dark);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('theme_mode'), 'dark');
   });
 
   test('numbers use Bangla digits in Bangla', () {

@@ -52,7 +52,9 @@
     "unreadNotice": "অপঠিত নোটিশ: {}",
     "readNotice": "নোটিশ: {}",
     "loading": "নোটিশ লোড হচ্ছে",
-    "switchLanguage": "ভাষা বদলাও। এখন: বাংলা"
+    "switchLanguage": "ভাষা বদলাও। এখন: বাংলা",
+    "lightMode": "লাইট মোডে যাও",
+    "darkMode": "ডার্ক মোডে যাও"
   },
   "debug": {
     "title": "ডিবাগ মেনু",
