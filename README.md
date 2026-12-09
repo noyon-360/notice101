@@ -183,8 +183,7 @@ lib/
 
 ## AI usage
 
-I built this with Claude Code as a pair programmer. **Every prompt I sent is
-logged verbatim, in order, in [PROMPTS.md](PROMPTS.md).** The workflow was one
+I built this with Claude Code as a pair programmer. The workflow was one
 phase per prompt, with analyze, format, tests and a commit after each phase.
 I reviewed and can explain every file. The design came from the Figma file via
 the Figma MCP tools.

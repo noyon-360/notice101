@@ -120,7 +120,7 @@ the presentation layer reads providers exposed from a `notices_providers.dart` i
 - Errors surface as `AppFailure` → localized message. Never `e.toString()` in UI.
 
 ## 6. Delivery plan (commit after each phase — at least 3 meaningful commits, aim for 8+)
-1. **chore: scaffold** — `flutter create`, deps, analysis options, folder skeleton, easy_localization setup, theme (light/dark), README stub, `PROMPTS.md`.
+1. **chore: scaffold** — `flutter create`, deps, analysis options, folder skeleton, easy_localization setup, theme (light/dark), README stub.
 2. **feat: domain + mock api** — Notice entity, repository interface, mock JSON (12), Dio mock adapter, debug flags, local store.
 3. **feat: notices list** — controller, list, filter chips, unread badge, pull-to-refresh, skeleton/empty/error states.
 4. **feat: open + mark read** — in-place expansion, optimistic read, persistence, double-tap guard.
@@ -144,7 +144,6 @@ the presentation layer reads providers exposed from a `notices_providers.dart` i
 - [ ] Public Git repo, ≥ 3 meaningful commits (conventional-commit style)
 - [ ] flutter analyze clean, code formatted
 - [ ] README: how to run, key decisions, what I cut, what I'd do with more time
-- [ ] **AI usage log:** every prompt I send, one by one, in `PROMPTS.md` (README links to it). Append each prompt verbatim.
 - [ ] Screenshots of every screen on one phone (list, opened, save failed, loading, empty, error, dark) in `docs/screenshots/`
 - [ ] 30-second screen recording (I will record this myself)
 - [ ] Repo stays **public** during hiring; paste link into the application form
@@ -155,4 +154,3 @@ the presentation layer reads providers exposed from a `notices_providers.dart` i
 - Don't add packages outside the list in §2 without asking.
 - Don't invent features beyond §3. Ask when something is ambiguous.
 - After each phase, give me a 3-line summary I can explain in an interview ("what / why / trade-off").
-- Append my prompts to `PROMPTS.md` as we go.
