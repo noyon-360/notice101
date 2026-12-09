@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/l10n/localized_digits.dart';
+import '../../../../core/l10n/localized_digits.dart';
 
 /// Short, friendly time for a card: "Just now", "5 min ago", "2 h ago",
 /// "Yesterday", a weekday ("Mon") within a week, else a date ("Nov 20").

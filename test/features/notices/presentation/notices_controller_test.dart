@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:notice101/core/error/app_failure.dart';
 import 'package:notice101/features/notices/domain/notices_providers.dart';
-import 'package:notice101/features/notices/presentation/notices_controller.dart';
-import 'package:notice101/features/notices/presentation/notices_state.dart';
+import 'package:notice101/features/notices/presentation/controllers/notices_controller.dart';
+import 'package:notice101/features/notices/presentation/controllers/notices_state.dart';
 
 import '../../../helpers/fake_notice_repository.dart';
 

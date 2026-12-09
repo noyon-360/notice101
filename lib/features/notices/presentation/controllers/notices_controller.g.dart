@@ -54,7 +54,7 @@ final class NoticesControllerProvider
   NoticesController create() => NoticesController();
 }
 
-String _$noticesControllerHash() => r'8747f487f5fba932898a5f562dbe72a550e9d68a';
+String _$noticesControllerHash() => r'b692d4bd16c20da4035562fd154a663bf599ff39';
 
 /// Holds the notices screen state and every action the user can take.
 /// Depends only on the abstract [NoticeRepository] from domain.

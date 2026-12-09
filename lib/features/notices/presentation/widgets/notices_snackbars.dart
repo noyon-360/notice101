@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/error/app_failure.dart';
+import '../../../../core/error/app_failure.dart';
 
 /// Snackbar with a kind message and a RETRY button
 /// (Figma: 3 · Save failed). Never shows the raw error.

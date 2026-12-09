@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/theme/app_theme.dart';
-import '../../../core/l10n/localized_digits.dart';
-import '../../../core/widgets/pill.dart';
+import '../../../../app/theme/app_theme.dart';
+import '../../../../core/l10n/localized_digits.dart';
+import '../../../../core/widgets/pill.dart';
 
 /// "2 unread" pill next to the title. Hidden when nothing is unread.
 class UnreadBadge extends StatelessWidget {

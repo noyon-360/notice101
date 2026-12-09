@@ -2,8 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/theme/app_theme.dart';
-import '../../../core/network/debug_flags.dart';
+import '../../../../app/theme/app_theme.dart';
+import '../../../../core/network/debug_flags.dart';
 
 /// Bottom sheet with the "fail next load / save" switches (debug builds only).
 Future<void> showDebugMenu(BuildContext context) {

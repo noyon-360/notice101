@@ -2,18 +2,18 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/theme/app_theme.dart';
-import '../../../core/error/app_failure.dart';
-import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/state_views.dart';
-import 'filter_chips.dart';
-import 'notice_actions.dart';
-import 'notice_card.dart';
-import 'notices_controller.dart';
-import 'notices_header.dart';
-import 'notices_snackbars.dart';
-import 'notices_state.dart';
-import 'swipe_to_read.dart';
+import '../../../../app/theme/app_theme.dart';
+import '../../../../core/error/app_failure.dart';
+import '../../../../core/widgets/skeleton.dart';
+import '../../../../core/widgets/state_views.dart';
+import '../controllers/notices_controller.dart';
+import '../controllers/notices_state.dart';
+import '../widgets/filter_chips.dart';
+import '../widgets/notice_actions.dart';
+import '../widgets/notice_card.dart';
+import '../widgets/notices_header.dart';
+import '../widgets/notices_snackbars.dart';
+import '../widgets/swipe_to_read.dart';
 
 /// The single screen of the app. Header, chips and content scroll together
 /// (so very large text never overflows), and pull-to-refresh works anywhere.

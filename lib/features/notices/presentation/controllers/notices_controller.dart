@@ -1,9 +1,9 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../core/error/app_failure.dart';
-import '../domain/notice.dart';
-import '../domain/notice_repository.dart';
-import '../domain/notices_providers.dart';
+import '../../../../core/error/app_failure.dart';
+import '../../domain/notice.dart';
+import '../../domain/notice_repository.dart';
+import '../../domain/notices_providers.dart';
 import 'notices_state.dart';
 
 part 'notices_controller.g.dart';

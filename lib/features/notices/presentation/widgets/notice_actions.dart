@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../domain/notice.dart';
-import 'notices_controller.dart';
+import '../../domain/notice.dart';
+import '../controllers/notices_controller.dart';
 import 'notices_snackbars.dart';
 
 // The user flows that combine a controller action with a snackbar.

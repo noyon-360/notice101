@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/theme/app_theme.dart';
+import '../../../../app/theme/app_theme.dart';
 
 /// Swipe a card left or right to flip read / unread (bonus feature).
 ///

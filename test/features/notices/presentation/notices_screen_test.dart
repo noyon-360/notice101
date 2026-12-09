@@ -8,8 +8,8 @@ import 'package:notice101/app/theme/app_theme.dart';
 import 'package:notice101/core/error/app_failure.dart';
 import 'package:notice101/core/l10n/localized_digits.dart';
 import 'package:notice101/core/widgets/skeleton.dart';
-import 'package:notice101/features/notices/presentation/notice_card.dart';
-import 'package:notice101/features/notices/presentation/notice_time.dart';
+import 'package:notice101/features/notices/presentation/widgets/notice_card.dart';
+import 'package:notice101/features/notices/presentation/widgets/notice_time.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../helpers/fake_notice_repository.dart';

@@ -69,9 +69,9 @@ class PillButton extends StatelessWidget {
       selected: selected,
       label: semanticsLabel,
       excludeSemantics: semanticsLabel != null,
-      child: InkWell(
+      child: GestureDetector(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(context.radii.pill),
+        // borderRadius: BorderRadius.circular(context.radii.pill),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: context.spacing.minTapTarget),
           child: Center(

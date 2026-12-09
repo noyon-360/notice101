@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/theme/app_theme.dart';
-import '../../../core/l10n/localized_digits.dart';
-import '../../../core/widgets/pill.dart';
-import 'notices_state.dart';
+import '../../../../app/theme/app_theme.dart';
+import '../../../../core/l10n/localized_digits.dart';
+import '../../../../core/widgets/pill.dart';
+import '../controllers/notices_state.dart';
 
 /// "All" / "Unread 2" / category chips under the header (Figma: chips row).
 /// One row that scrolls sideways, so it never overflows, even with large text.

@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/theme/app_colors.dart';
-import '../../../app/theme/app_theme.dart';
-import '../../../core/widgets/pill.dart';
-import '../domain/notice.dart';
+import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_theme.dart';
+import '../../../../core/widgets/pill.dart';
+import '../../domain/notice.dart';
 import 'notice_card_body.dart';
 import 'notice_time.dart';
 
@@ -45,7 +45,7 @@ class NoticeCard extends StatelessWidget {
             width: unread ? spacing.borderThick : spacing.borderThin,
           ),
         ),
-        child: InkWell(
+        child: GestureDetector(
           onTap: onTap,
           child: Padding(
             padding: EdgeInsets.all(spacing.cardPadding),

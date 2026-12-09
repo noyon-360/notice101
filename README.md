@@ -119,7 +119,7 @@ lib/
   features/notices/
     domain/                 Notice (freezed), NoticeCategory, NoticeRepository (abstract), its provider
     data/                   DTOs, Dio remote source, repository impl (merges local flags), factory
-    presentation/           controller + state, screen, header, chips, card, swipe, snackbars
+    presentation/           controllers/ (controller + state); screens/ (notices screen); widgets/ (header, chips, card, swipe, snackbars)
 ```
 
 - **Presentation never imports data.** The repository *interface* and its

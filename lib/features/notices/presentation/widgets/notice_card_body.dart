@@ -2,9 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/theme/app_theme.dart';
-import '../../../core/widgets/pill.dart';
-import '../domain/notice.dart';
+import '../../../../app/theme/app_theme.dart';
+import '../../../../core/widgets/pill.dart';
+import '../../domain/notice.dart';
 
 /// The part of a card that appears when it is open: a divider, the full
 /// text, the attachment chip (if any) and "Mark unread"

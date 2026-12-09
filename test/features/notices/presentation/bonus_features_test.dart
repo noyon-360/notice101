@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:notice101/core/error/app_failure.dart';
 import 'package:notice101/features/notices/domain/notice_category.dart';
-import 'package:notice101/features/notices/presentation/notice_card.dart';
+import 'package:notice101/features/notices/presentation/widgets/notice_card.dart';
 
 import '../../../helpers/fake_notice_repository.dart';
 import '../../../helpers/test_app.dart';
