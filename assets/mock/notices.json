@@ -1,0 +1,129 @@
+{
+  "notices": [
+    {
+      "id": "n01",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত হয়েছে",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early and bring your admit card.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকো এবং প্রবেশপত্র সঙ্গে আনো।",
+      "published_at": "2026-12-09T10:00:00+06:00",
+      "is_read": false,
+      "link": "https://example.com/notice101/exam-routine.pdf"
+    },
+    {
+      "id": "n02",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যুক্ত হয়েছে",
+      "body_en": "A new Physics live class on Newton's laws is added for Thursday at 8 PM. Join it from the Classes tab.",
+      "body_bn": "বৃহস্পতিবার রাত ৮টায় নিউটনের গতিসূত্র নিয়ে পদার্থবিজ্ঞানের একটি নতুন লাইভ ক্লাস যুক্ত হয়েছে। ক্লাস ট্যাব থেকে যোগ দাও।",
+      "published_at": "2026-12-08T18:30:00+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n03",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির নোটিশ",
+      "body_en": "The school stays closed on 16 December for Victory Day. Classes resume as usual on 17 December.",
+      "body_bn": "বিজয় দিবস উপলক্ষে ১৬ ডিসেম্বর স্কুল বন্ধ থাকবে। ১৭ ডিসেম্বর থেকে যথারীতি ক্লাস চলবে।",
+      "published_at": "2026-12-07T09:00:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n04",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "বেতন জমার রিমাইন্ডার",
+      "body_en": "Please pay the December tuition fee by 15 December to avoid a late fee.",
+      "body_bn": "বিলম্ব ফি এড়াতে ১৫ ডিসেম্বরের মধ্যে ডিসেম্বর মাসের বেতন পরিশোধ করো।",
+      "published_at": "2026-12-06T11:00:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n05",
+      "category": "exams",
+      "title_en": "Physics quiz results are out",
+      "title_bn": "পদার্থবিজ্ঞান কুইজের ফলাফল প্রকাশিত",
+      "body_en": "Results of last week's Physics quiz are now available. Check your score and the answer key.",
+      "body_bn": "গত সপ্তাহের পদার্থবিজ্ঞান কুইজের ফলাফল এখন দেখা যাচ্ছে। তোমার নম্বর ও উত্তরমালা দেখে নাও।",
+      "published_at": "2026-12-05T16:00:00+06:00",
+      "is_read": false,
+      "link": "https://example.com/notice101/physics-quiz-results"
+    },
+    {
+      "id": "n06",
+      "category": "classes",
+      "title_en": "Math class moved to 7 PM",
+      "title_bn": "গণিত ক্লাস সন্ধ্যা ৭টায় সরানো হয়েছে",
+      "body_en": "Saturday's Higher Math class moves from 6 PM to 7 PM. The class link stays the same.",
+      "body_bn": "শনিবারের উচ্চতর গণিত ক্লাস সন্ধ্যা ৬টার বদলে ৭টায় হবে। ক্লাসের লিংক একই থাকবে।",
+      "published_at": "2026-12-04T12:00:00+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n07",
+      "category": "general",
+      "title_en": "Science fair registration open",
+      "title_bn": "বিজ্ঞান মেলার নিবন্ধন শুরু",
+      "body_en": "Register your team for the annual science fair by 20 December. Each team can have up to three students.",
+      "body_bn": "২০ ডিসেম্বরের মধ্যে বার্ষিক বিজ্ঞান মেলায় তোমার দলের নিবন্ধন করো। প্রতি দলে সর্বোচ্চ তিনজন শিক্ষার্থী থাকতে পারবে।",
+      "published_at": "2026-12-03T10:00:00+06:00",
+      "is_read": false,
+      "link": "https://example.com/notice101/science-fair"
+    },
+    {
+      "id": "n08",
+      "category": "exams",
+      "title_en": "Admit cards ready to download",
+      "title_bn": "প্রবেশপত্র ডাউনলোডের জন্য প্রস্তুত",
+      "body_en": "Admit cards for the half-yearly exam are ready. Download and print yours before exam day.",
+      "body_bn": "অর্ধবার্ষিক পরীক্ষার প্রবেশপত্র প্রস্তুত। পরীক্ষার আগেই ডাউনলোড করে প্রিন্ট করে নাও।",
+      "published_at": "2026-12-01T09:30:00+06:00",
+      "is_read": true,
+      "link": "https://example.com/notice101/admit-card"
+    },
+    {
+      "id": "n09",
+      "category": "classes",
+      "title_en": "Chemistry lab safety class",
+      "title_bn": "রসায়ন ল্যাবের নিরাপত্তা ক্লাস",
+      "body_en": "Attend the short lab safety class before your first Chemistry practical. Please wear closed shoes.",
+      "body_bn": "প্রথম রসায়ন ব্যবহারিকের আগে ছোট ল্যাব নিরাপত্তা ক্লাসে অংশ নাও। অবশ্যই বন্ধ জুতা পরে আসবে।",
+      "published_at": "2026-11-29T14:00:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n10",
+      "category": "general",
+      "title_en": "Library hours extended",
+      "title_bn": "লাইব্রেরির সময় বাড়ানো হয়েছে",
+      "body_en": "During exam weeks the library stays open until 8 PM, Sunday to Thursday.",
+      "body_bn": "পরীক্ষার সপ্তাহগুলোতে রবি থেকে বৃহস্পতিবার লাইব্রেরি রাত ৮টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "2026-11-27T11:00:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n11",
+      "category": "classes",
+      "title_en": "English speaking club restarts",
+      "title_bn": "ইংরেজি স্পিকিং ক্লাব আবার শুরু",
+      "body_en": "The English speaking club meets again every Tuesday at 5 PM. All students are welcome.",
+      "body_bn": "ইংরেজি স্পিকিং ক্লাব আবার প্রতি মঙ্গলবার বিকেল ৫টায় বসবে। সব শিক্ষার্থীকে স্বাগত।",
+      "published_at": "2026-11-24T17:00:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n12",
+      "category": "exams",
+      "title_en": "Exam syllabus updated",
+      "title_bn": "পরীক্ষার সিলেবাস হালনাগাদ করা হয়েছে",
+      "body_en": "Chapter 7 of Biology is removed from the half-yearly syllabus. See the updated syllabus for details.",
+      "body_bn": "অর্ধবার্ষিক পরীক্ষার সিলেবাস থেকে জীববিজ্ঞানের সপ্তম অধ্যায় বাদ দেওয়া হয়েছে। বিস্তারিত জানতে হালনাগাদ সিলেবাস দেখো।",
+      "published_at": "2026-11-20T10:00:00+06:00",
+      "is_read": true,
+      "link": "https://example.com/notice101/syllabus"
+    }
+  ]
+}

@@ -4,5 +4,10 @@
   },
   "notices": {
     "title": "Notices"
+  },
+  "errors": {
+    "network": "You're offline. Check your internet connection and try again.",
+    "server": "Something went wrong on our side. Please try again.",
+    "unknown": "Something unexpected happened. Please try again."
   }
 }
