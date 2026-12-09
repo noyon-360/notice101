@@ -68,18 +68,58 @@ class NoticesController extends _$NoticesController {
     return _saveReadState(id, isRead: true);
   }
 
+  /// Retry after a failed open: open the card (never toggle) and mark read.
+  Future<AppFailure?> markRead(String id) {
+    _update((s) => s.copyWith(expandedId: id));
+    return _saveReadState(id, isRead: true);
+  }
+
   Future<AppFailure?> markUnread(String id) =>
       _saveReadState(id, isRead: false);
+
+  /// Marks every notice read at once; on failure restores the snapshot.
+  /// A second tap while saving is ignored.
+  Future<AppFailure?> markAllRead() async {
+    final current = state.value;
+    if (current == null || current.markingAll || current.unreadCount == 0) {
+      return null;
+    }
+    final before = {for (final n in current.all) n.id: n.isRead};
+
+    _update(
+      (s) => s.copyWith(
+        all: [for (final n in s.all) n.copyWith(isRead: true)],
+        markingAll: true,
+      ),
+    );
+
+    try {
+      await _repository.markAllRead(before.keys);
+      _update((s) => s.copyWith(markingAll: false));
+      return null;
+    } on AppFailure catch (failure) {
+      _update(
+        (s) => s.copyWith(
+          all: [
+            for (final n in s.all) n.copyWith(isRead: before[n.id] ?? n.isRead),
+          ],
+          markingAll: false,
+        ),
+      );
+      return failure;
+    }
+  }
 
   /// Optimistic update with rollback:
   /// 1. change the notice on screen at once (badge counts down instantly),
   /// 2. save through the repository,
   /// 3. if the save fails, put the old value back and return the failure.
-  /// While a save for [id] is in flight, more taps are ignored (double tap).
+  ///    A failed "mark read" also closes the card (Figma: 3 · Save failed).
+  /// While a save for [id] or "Mark all read" is in flight, taps are ignored.
   Future<AppFailure?> _saveReadState(String id, {required bool isRead}) async {
     final current = state.value;
     final notice = current?.all.where((n) => n.id == id).firstOrNull;
-    if (current == null || notice == null) return null;
+    if (current == null || notice == null || current.markingAll) return null;
     if (notice.isRead == isRead || current.pendingIds.contains(id)) return null;
 
     _update(
@@ -98,6 +138,7 @@ class NoticesController extends _$NoticesController {
         (s) => s.copyWith(
           all: _withReadState(s.all, id, !isRead),
           pendingIds: {...s.pendingIds}..remove(id),
+          expandedId: isRead && s.expandedId == id ? null : s.expandedId,
         ),
       );
       return failure;

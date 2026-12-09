@@ -51,7 +51,17 @@ class NoticesScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            NoticesHeader(unreadCount: data?.unreadCount),
+            NoticesHeader(
+              unreadCount: data?.unreadCount,
+              onMarkAllRead:
+                  data == null || data.unreadCount == 0 || data.markingAll
+                  ? null
+                  : () => runWithRetry(
+                      context,
+                      action: controller.markAllRead,
+                      failedMessageKey: 'snack.markAllFailed',
+                    ),
+            ),
             FilterChips(
               selected: data?.filter ?? NoticeFilter.all,
               unreadCount: data?.unreadCount ?? 0,
@@ -71,15 +81,6 @@ class _NoticeList extends ConsumerWidget {
 
   final NoticesState state;
 
-  Future<void> _refresh(BuildContext context, WidgetRef ref) async {
-    final failure = await ref
-        .read(noticesControllerProvider.notifier)
-        .refresh();
-    if (failure != null && context.mounted) {
-      showFailureSnackBar(context, failure);
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final spacing = context.spacing;
@@ -89,7 +90,7 @@ class _NoticeList extends ConsumerWidget {
     return RefreshIndicator(
       color: context.colors.primary,
       backgroundColor: context.colors.surface,
-      onRefresh: () => _refresh(context, ref),
+      onRefresh: () => runWithRetry(context, action: controller.refresh),
       child: visible.isEmpty
           ? _EmptyView(filter: state.filter)
           : ListView.separated(
@@ -109,21 +110,36 @@ class _NoticeList extends ConsumerWidget {
                   key: ValueKey(notice.id),
                   notice: notice,
                   expanded: notice.id == state.expandedId,
-                  onTap: () => _run(context, controller.open(notice.id)),
-                  onMarkUnread: () =>
-                      _run(context, controller.markUnread(notice.id)),
+                  onTap: () => _open(context, controller, notice.id),
+                  onMarkUnread: () => runWithRetry(
+                    context,
+                    action: () => controller.markUnread(notice.id),
+                    failedMessageKey: 'snack.markUnreadFailed',
+                  ),
                 );
               },
             ),
     );
   }
 
-  /// Waits for an action and shows a snackbar if its save failed.
-  Future<void> _run(BuildContext context, Future<AppFailure?> action) async {
-    final failure = await action;
-    if (failure != null && context.mounted) {
-      showFailureSnackBar(context, failure);
-    }
+  /// Opens a card. If marking it read fails, the snackbar's Retry opens it
+  /// again and marks it read (not a toggle, so it never closes by mistake).
+  Future<void> _open(
+    BuildContext context,
+    NoticesController controller,
+    String id,
+  ) async {
+    final failure = await controller.open(id);
+    if (failure == null || !context.mounted) return;
+    showRetrySnackBar(
+      context,
+      message: 'snack.markReadFailed'.tr(),
+      onRetry: () => runWithRetry(
+        context,
+        action: () => controller.markRead(id),
+        failedMessageKey: 'snack.markReadFailed',
+      ),
+    );
   }
 }
 

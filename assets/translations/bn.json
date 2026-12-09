@@ -5,7 +5,8 @@
   "notices": {
     "title": "নোটিশ",
     "subtitle": "তোমার স্কুলের সর্বশেষ খবর",
-    "unreadBadge": "{}টি অপঠিত"
+    "unreadBadge": "{}টি অপঠিত",
+    "markAllRead": "সব পঠিত করো"
   },
   "filters": {
     "all": "সব",
@@ -62,5 +63,11 @@
   "language": {
     "en": "EN",
     "bn": "BN"
+  },
+  "snack": {
+    "retry": "আবার চেষ্টা",
+    "markReadFailed": "পঠিত করা যায়নি",
+    "markUnreadFailed": "অপঠিত করা যায়নি",
+    "markAllFailed": "সব পঠিত করা যায়নি"
   }
 }

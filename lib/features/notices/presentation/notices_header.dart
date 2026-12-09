@@ -7,13 +7,20 @@ import '../../../core/widgets/pill.dart';
 import 'debug_menu.dart';
 import 'unread_badge.dart';
 
-/// Title, unread badge, EN | BN toggle and subtitle.
+/// Title, unread badge, EN | BN toggle, subtitle and "Mark all read".
 /// In debug builds, long-press the title to open the debug menu.
 class NoticesHeader extends StatelessWidget {
-  const NoticesHeader({super.key, required this.unreadCount});
+  const NoticesHeader({
+    super.key,
+    required this.unreadCount,
+    required this.onMarkAllRead,
+  });
 
   /// Null while loading or on error: the badge is hidden then.
   final int? unreadCount;
+
+  /// Null hides the "Mark all read" action (nothing unread, or saving).
+  final VoidCallback? onMarkAllRead;
 
   @override
   Widget build(BuildContext context) {
@@ -45,10 +52,35 @@ class NoticesHeader extends StatelessWidget {
               const _LanguageToggle(),
             ],
           ),
-          SizedBox(height: spacing.xs),
-          Text(
-            'notices.subtitle'.tr(),
-            style: text.bodyMedium?.copyWith(color: context.colors.muted),
+          // Fixed 48dp height so the layout does not jump when the
+          // "Mark all read" button appears or hides.
+          ConstrainedBox(
+            constraints: BoxConstraints(minHeight: spacing.minTapTarget),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'notices.subtitle'.tr(),
+                    style: text.bodyMedium?.copyWith(
+                      color: context.colors.muted,
+                    ),
+                  ),
+                ),
+                if (onMarkAllRead != null)
+                  TextButton(
+                    onPressed: onMarkAllRead,
+                    style: TextButton.styleFrom(
+                      foregroundColor: context.colors.primary,
+                      textStyle: text.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                      minimumSize: Size.square(spacing.minTapTarget),
+                      padding: EdgeInsets.symmetric(horizontal: spacing.sm),
+                    ),
+                    child: Text('notices.markAllRead'.tr()),
+                  ),
+              ],
+            ),
           ),
         ],
       ),

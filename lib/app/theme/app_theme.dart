@@ -39,7 +39,7 @@ abstract final class AppTheme {
       snackBarTheme: SnackBarThemeData(
         backgroundColor: c.snack,
         contentTextStyle: TextStyle(color: c.onSnack),
-        actionTextColor: c.primary,
+        actionTextColor: c.danger, // RETRY in Figma
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radii.tile),

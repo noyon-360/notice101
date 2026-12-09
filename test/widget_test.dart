@@ -65,6 +65,43 @@ void main() {
     expect(find.text('1 unread'), findsOneWidget);
   });
 
+  testWidgets('failed save: back to unread, snackbar, RETRY works', (
+    tester,
+  ) async {
+    await pumpNoticesApp(tester, repo);
+    repo.failNextSave = const ServerFailure();
+
+    await tester.tap(find.text('Title a'));
+    await tester.pumpAndSettle();
+
+    expect(find.text("Couldn't mark as read"), findsOneWidget);
+    expect(find.text('NEW'), findsOneWidget); // rolled back
+    expect(find.text('1 unread'), findsOneWidget);
+    expect(find.text('Body a'), findsNothing); // card closed
+
+    await tester.tap(find.text('RETRY'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('NEW'), findsNothing);
+    expect(find.text('Body a'), findsOneWidget);
+    expect(repo.saveCalls, ['a:true', 'a:true']);
+  });
+
+  testWidgets('Mark all read clears the badge and hides itself', (
+    tester,
+  ) async {
+    repo.notices = [testNotice('a'), testNotice('b')];
+    await pumpNoticesApp(tester, repo);
+    expect(find.text('2 unread'), findsOneWidget);
+
+    await tester.tap(find.text('Mark all read'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('2 unread'), findsNothing);
+    expect(find.text('NEW'), findsNothing);
+    expect(find.text('Mark all read'), findsNothing);
+  });
+
   testWidgets('Unread filter with nothing unread shows "all caught up"', (
     tester,
   ) async {

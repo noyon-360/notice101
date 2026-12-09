@@ -5,7 +5,8 @@
   "notices": {
     "title": "Notices",
     "subtitle": "Fresh from your school",
-    "unreadBadge": "{} unread"
+    "unreadBadge": "{} unread",
+    "markAllRead": "Mark all read"
   },
   "filters": {
     "all": "All",
@@ -62,5 +63,11 @@
   "language": {
     "en": "EN",
     "bn": "BN"
+  },
+  "snack": {
+    "retry": "RETRY",
+    "markReadFailed": "Couldn't mark as read",
+    "markUnreadFailed": "Couldn't mark as unread",
+    "markAllFailed": "Couldn't mark all as read"
   }
 }

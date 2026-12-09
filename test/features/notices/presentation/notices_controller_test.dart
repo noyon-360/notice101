@@ -154,6 +154,71 @@ void main() {
     });
   });
 
+  group('rollback + mark all', () {
+    test('a failed open closes the card (Figma: save failed)', () async {
+      await load();
+      repo.failNextSave = const ServerFailure();
+
+      await controller().open('a');
+
+      expect(current().expandedId, isNull);
+      expect(isRead('a'), isFalse);
+    });
+
+    test('markRead (snackbar Retry) opens the card and saves', () async {
+      await load();
+      repo.failNextSave = const ServerFailure();
+      await controller().open('a');
+
+      final failure = await controller().markRead('a');
+
+      expect(failure, isNull);
+      expect(current().expandedId, 'a');
+      expect(isRead('a'), isTrue);
+    });
+
+    test('mark all read is instant and saved once', () async {
+      await load();
+      repo.saveGate = Completer<void>();
+
+      final saving = controller().markAllRead();
+      expect(current().unreadCount, 0);
+      expect(current().markingAll, isTrue);
+
+      await controller().markAllRead(); // double tap: ignored
+      repo.saveGate!.complete();
+      expect(await saving, isNull);
+
+      expect(repo.saveCalls, ['all']);
+      expect(current().markingAll, isFalse);
+    });
+
+    test('a failed mark all restores exactly the previous flags', () async {
+      await load();
+      repo.failNextSave = const NetworkFailure();
+
+      final failure = await controller().markAllRead();
+
+      expect(failure, isA<NetworkFailure>());
+      expect(isRead('a'), isFalse);
+      expect(isRead('b'), isFalse);
+      expect(isRead('c'), isTrue);
+      expect(current().unreadCount, 2);
+    });
+
+    test('single saves are ignored while mark all is saving', () async {
+      await load();
+      repo.saveGate = Completer<void>();
+      final saving = controller().markAllRead();
+
+      await controller().markUnread('c');
+
+      repo.saveGate!.complete();
+      await saving;
+      expect(repo.saveCalls, ['all']);
+    });
+  });
+
   test('a failed first load is an error, retry loads again', () async {
     repo.failNextFetch = const ServerFailure();
     container.listen(noticesControllerProvider, (_, _) {});
